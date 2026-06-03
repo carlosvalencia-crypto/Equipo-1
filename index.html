@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Escasez de Agua</title>
+
+<style>
+
+/* ========================= */
+/* CONFIGURACIÓN GENERAL */
+/* ========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background: linear-gradient(135deg,#b3e5fc,#e1f5fe);
+    color:#222;
+}
+
+/* ========================= */
+/* NAVBAR */
+/* ========================= */
+
+.navbar{
+    position:fixed;
+    top:0;
+    width:100%;
+    background:rgba(0,0,0,0.85);
+
+    backdrop-filter:blur(10px);
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:15px;
+    padding:20px;
+    z-index:1000;
+
+    box-shadow:0 5px 15px rgba(0,0,0,0.3);
+}
+
+.navbar a,
+.navbar button{
+    color:white;
+    text-decoration:none;
+    font-size:18px;
+    font-weight:bold;
+    padding:10px 20px;
+    border-radius:30px;
+    transition:0.3s;
+    background:none;
+    border:none;
+    cursor:pointer;
+}
+
+.navbar a:hover,
+.navbar button:hover{
+    background:#42a5f5;
+    transform:scale(1.05);
+}
+
+/* ========================= */
+/* ENCABEZADO */
+/* ========================= */
+
+header{
+    text-align:center;
+    padding:120px 20px;
+    margin-top:90px;
+    color:white;
+
+    background:
+    linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)),
+    url('https://acclaimenergy.com.mx/wp-content/uploads/2023/03/sequia-en-estados-de-mexico-075453.jpg') center/cover;
+}
+
+header h1{
+    font-size:75px;
+    margin-bottom:20px;
+
+    color:#81d4fa;
+    font-style:italic;
+
+    text-shadow:3px 3px 10px rgba(0,0,0,0.5);
+}
+
+header p{
+    font-size:25px;
+    max-width:900px;
+    margin:auto;
+}
+
+/* ========================= */
+/* CONTENEDOR */
+/* ========================= */
+
+.contenedor{
+    width:90%;
+    max-width:1200px;
+    margin:auto;
+    padding:50px 0;
+}
+
+/* ========================= */
+/* TARJETAS */
+/* ========================= */
+
+.card{
+    background:white;
+    border-radius:25px;
+    margin-bottom:40px;
+    overflow:hidden;
+
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+
+    transition:0.4s;
+
+    animation: aparecer 1s ease;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+@keyframes aparecer{
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* ========================= */
+/* IMÁGENES */
+/* ========================= */
+
+.card img{
+    width:100%;
+    height:350px;
+    object-fit:cover;
+}
+
+/* ========================= */
+/* TEXTO */
+/* ========================= */
+
+.texto{
+    padding:35px;
+}
+
+.texto h2{
+    color:#1e88e5;
+    margin-bottom:20px;
+    font-size:42px;
+
+    border-bottom:4px solid #90caf9;
+    padding-bottom:10px;
+}
+
+.texto p{
+    font-size:22px;
+    line-height:1.9;
+    text-align:justify;
+}
+
+/* ========================= */
+/* INPUT */
+/* ========================= */
+
+.correo{
+    width:100%;
+    padding:15px;
+    font-size:18px;
+    border-radius:15px;
+    border:2px solid #90caf9;
+    outline:none;
+}
+
+/* ========================= */
+/* BOTONES */
+/* ========================= */
+
+.enviar,
+.btn-experimento{
+    background:#43a047;
+    color:white;
+    border:none;
+    padding:15px 30px;
+    font-size:18px;
+    border-radius:30px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.enviar:hover,
+.btn-experimento:hover{
+    background:#2e7d32;
+    transform:scale(1.05);
+}
+
+/* ========================= */
+/* FOOTER */
+/* ========================= */
+
+footer{
+    background:#1e88e5;
+    color:white;
+    text-align:center;
+    padding:60px 20px;
+}
+
+footer h2{
+    font-size:45px;
+    margin-bottom:20px;
+}
+
+footer p{
+    font-size:22px;
+    max-width:900px;
+    margin:auto;
+}
+
+/* ========================= */
+/* RESPONSIVE */
+/* ========================= */
+
+@media(max-width:768px){
+
+    header h1{
+        font-size:50px;
+    }
+
+    header p{
+        font-size:20px;
+    }
+
+    .texto h2{
+        font-size:32px;
+    }
+
+    .texto p{
+        font-size:18px;
+    }
+
+    .navbar{
+        gap:10px;
+    }
+
+    .navbar a,
+    .navbar button{
+        font-size:15px;
+        padding:8px 15px;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- ========================= -->
+<!-- NAVBAR -->
+<!-- ========================= -->
+
+<nav class="navbar">
+
+    <a href="#inicio">Inicio</a>
+    <a href="#afecta">¿En qué afecta?</a>
+    <a href="#solucion">Solución</a>
+    <a href="#experimento">Experimento</a>
+    <a href="#conclusion">Conclusión</a>
+
+    <button onclick="mostrarDonacion()">
+        Donación
+    </button>
+
+</nav>
+
+<!-- ========================= -->
+<!-- HEADER -->
+<!-- ========================= -->
+
+<header id="inicio">
+
+    <h1>Escasez de Agua</h1>
+
+    <p>
+        El agua es un recurso esencial para la vida y debemos cuidarla
+        para asegurar un mejor futuro para todos.
+    </p>
+
+</header>
+
+<!-- ========================= -->
+<!-- DONACIÓN -->
+<!-- ========================= -->
+
+<div class="contenedor">
+
+    <div class="card" id="donacionBox" style="display:none;">
+
+        <div class="texto">
+
+            <h2>Donación</h2>
+
+            <p>
+                Ingresa tu correo electrónico para recibir información
+                sobre campañas y proyectos para cuidar el agua.
+            </p>
+
+            <br>
+
+            <input type="email"
+            class="correo"
+            placeholder="Escribe tu correo electrónico">
+
+            <br><br>
+
+            <button class="enviar">
+                Enviar
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ========================= -->
+<!-- CONTENIDO -->
+<!-- ========================= -->
+
+<div class="contenedor">
+
+    <!-- SECCIÓN 1 -->
+
+    <div class="card" id="afecta">
+
+        <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=1400"
+        alt="Escasez de agua">
+
+        <div class="texto">
+
+            <h2>¿En qué afecta?</h2>
+
+            <p>
+                El agua es importante porque se utiliza en actividades
+                cotidianas como bañarnos, lavarnos las manos, limpiar,
+                lavar ropa y cocinar. También es fundamental en la
+                agricultura para regar plantas y cuidar animales.
+                <br><br>
+                Además, el agua es esencial en la generación de energía,
+                especialmente en plantas hidroeléctricas, y en procesos
+                industriales donde se utiliza para enfriar maquinaria,
+                producir bienes y mantener condiciones sanitarias adecuadas.
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- SECCIÓN 2 -->
+
+    <div class="card" id="solucion">
+
+        <img src="https://images.unsplash.com/photo-1521207418485-99c705420785?q=80&w=1400"
+        alt="Cuidado del agua">
+
+        <div class="texto">
+
+            <h2>Solución</h2>
+
+            <p>
+                La presión permite que el agua llegue más rápido a
+                comunidades donde su acceso es difícil. Gracias a bombas
+                hidráulicas se puede transportar agua de manera eficiente.
+                <br><br>
+                Es necesario implementar tecnologías que permitan aprovechar
+                mejor el recurso hídrico, como sistemas de captación de agua
+                de lluvia, reutilización de aguas residuales y métodos de
+                riego más eficientes como el riego por goteo.
+                <br><br>
+                También es importante que los gobiernos y las comunidades
+                trabajen juntos para proteger el agua y asegurar una
+                distribución equitativa.
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- SECCIÓN 3 -->
+    <!-- EXPERIMENTO ANTES DE CONCLUSIÓN -->
+
+    <div class="card" id="experimento">
+
+        <img src="https://images.unsplash.com/photo-1517999144091-3d9dca6d1e43?q=80&w=1400"
+        alt="Experimento agua">
+
+        <div class="texto">
+
+            <h2>Experimento</h2>
+
+            <p>
+               Este experimento demuestra cómo la presión permite que el agua llegue más rápido a comunidades donde su acceso es difícil.La maqueta consiste en una manguera conectada a un lago que conduce el agua hasta el techo de una casa, donde una bomba la impulsa hacia arriba. Luego, el agua entra a la vivienda y llega a una bañera, permitiendo su uso de manera continua
+
+            </p>
+
+            <br>
+
+            
+
+                
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- SECCIÓN 4 -->
+
+    <div class="card" id="conclusion">
+
+        <img src="https://images.unsplash.com/photo-1473773508845-188df298d2d1?q=80&w=1400"
+        alt="Agua limpia">
+
+        <div class="texto">
+
+            <h2>Conclusión</h2>
+
+            <p>
+                La construcción y uso de bombas de agua que aprovechan la
+                presión ayudan a desplazar el agua de manera eficiente y
+                reducen el desperdicio.
+                <br><br>
+                Aunque no solucionan completamente el problema, sí ayudan a
+                disminuir el uso excesivo de agua y mejoran su
+                aprovechamiento, convirtiéndose en una alternativa práctica
+                y sustentable.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ========================= -->
+<!-- FOOTER -->
+<!-- ========================= -->
+
+<footer>
+
+    <h2>¡Cuidemos el agua!</h2>
+
+    <p>
+        Cada gota cuenta. Ahorrar agua hoy significa proteger la vida y el
+        futuro del planeta.
+    </p>
+
+</footer>
+
+<!-- ========================= -->
+<!-- JAVASCRIPT -->
+<!-- ========================= -->
+
+<script>
+
+function mostrarDonacion(){
+
+    let caja = document.getElementById("donacionBox");
+
+    if(caja.style.display === "none"){
+        caja.style.display = "block";
+    }else{
+        caja.style.display = "none";
+    }
+}
+
+function mensajeExperimento(){
+
+    alert("¡Excelente! Recuerda que ahorrar agua ayuda al planeta.");
+
+}
+
+</script>
+
+</body>
+
+</html>
+
+
+
+
